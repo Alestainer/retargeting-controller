@@ -70,8 +70,9 @@ npm run dev
 ```
 
 Open the printed local URL and click **Enable camera**. For a camera-free animated source,
-append `?synthetic=1` to the URL. Browser controls are `C` to recalibrate, `R` for a new random
-mapping, and `Space` to pause.
+append `?synthetic=1` to the URL. Browser controls are `R` for a new random mapping and
+`Space` to pause. The browser demo currently uses each signal's declared expected range
+directly; interactive calibration can be added after the basic control path is stable.
 
 To verify a production build:
 

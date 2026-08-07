@@ -1,10 +1,55 @@
+import { FilesetResolver, HandLandmarker } from "@mediapipe/tasks-vision";
 import type { Landmark } from "./landmarks";
 
 export class VisionClient {
-  private worker?:Worker; private busy=false; ready=false;
-  onResult?:(timestampMs:number,landmarks:Landmark[])=>void; onError?:(message:string)=>void;
-  async initialize(){this.worker=new Worker(new URL("../workers/vision.worker.ts",import.meta.url),{type:"module"});this.worker.onmessage=event=>{const m=event.data as {type:string;timestampMs:number;landmarks:Landmark[];message:string};if(m.type==="ready")this.ready=true;else if(m.type==="result"){this.busy=false;this.onResult?.(m.timestampMs,m.landmarks);}else if(m.type==="error"){this.busy=false;this.onError?.(m.message);}};this.worker.postMessage({type:"init",wasmBase:new URL("vendor/mediapipe/",document.baseURI).href,modelUrl:new URL("models/hand_landmarker.task",document.baseURI).href});}
-  submit(bitmap:ImageBitmap,timestampMs:number){if(!this.worker||!this.ready||this.busy){bitmap.close();return false;}this.busy=true;this.worker.postMessage({type:"frame",bitmap,timestampMs},[bitmap]);return true;}
-  dispose(){this.worker?.terminate();}
-}
+  private landmarker?: HandLandmarker;
+  ready = false;
+  onResult?: (timestampMs: number, landmarks: Landmark[]) => void;
+  onError?: (message: string) => void;
 
+  async initialize() {
+    try {
+      const files = await FilesetResolver.forVisionTasks(
+        new URL("vendor/mediapipe/", document.baseURI).href,
+      );
+      this.landmarker = await HandLandmarker.createFromOptions(files, {
+        baseOptions: {
+          modelAssetPath: new URL(
+            "models/hand_landmarker.task",
+            document.baseURI,
+          ).href,
+        },
+        runningMode: "VIDEO",
+        numHands: 1,
+        minHandDetectionConfidence: 0.4,
+        minHandPresenceConfidence: 0.35,
+        minTrackingConfidence: 0.35,
+      });
+      this.ready = true;
+    } catch (error) {
+      this.ready = false;
+      this.onError?.(error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  detect(video: HTMLVideoElement, timestampMs: number) {
+    if (!this.landmarker || !this.ready) return;
+    try {
+      const result = this.landmarker.detectForVideo(video, timestampMs);
+      const landmarks =
+        result.landmarks[0]?.map((point) => ({
+          x: point.x,
+          y: point.y,
+          z: point.z,
+        })) ?? [];
+      this.onResult?.(timestampMs, landmarks);
+    } catch (error) {
+      this.ready = false;
+      this.onError?.(error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  dispose() {
+    this.landmarker?.close();
+  }
+}
