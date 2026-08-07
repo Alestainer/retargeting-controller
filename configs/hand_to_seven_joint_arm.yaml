@@ -1,0 +1,38 @@
+source:
+  type: opencv_camera
+  camera_index: 0
+  width: 960
+  height: 720
+  mirror: true
+
+recognizer:
+  type: mediapipe_hand
+  minimum_detection_confidence: 0.5
+  minimum_presence_confidence: 0.5
+  minimum_tracking_confidence: 0.5
+
+extractor:
+  type: landmark_geometry
+  topology: hand
+
+# Intentionally empty for the first version. Stateful transforms such as EMA,
+# One Euro, or Kalman filters can be registered here later.
+signal_processors: []
+
+calibration:
+  duration_seconds: 3.0
+
+mapping:
+  type: random_one_to_one
+  count: 7
+  seed: 42
+  randomize_direction: true
+
+target:
+  type: mujoco
+  model_resource: seven_joint_arm.xml
+  render_width: 640
+  render_height: 640
+
+ui:
+  type: opencv_composite

@@ -1,0 +1,11 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+web/node_modules/
+web/dist/
+web/public/models/*.task
+web/public/vendor/

@@ -1,0 +1,46 @@
+[project]
+name = "retarget-controller"
+version = "0.1.0"
+description = "A live, swappable human-signal to robot-control playground"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mediapipe>=0.10.35,<0.11",
+  "mujoco>=3.8,<4",
+  "numpy>=1.26",
+  "opencv-contrib-python>=4.10",
+  "platformdirs>=4.3",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+retarget-controller = "retarget_controller.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/retarget_controller"]
+
+[tool.hatch.build]
+include = [
+  "src/retarget_controller/**/*.py",
+  "src/retarget_controller/**/*.xml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
