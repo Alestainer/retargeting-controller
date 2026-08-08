@@ -79,6 +79,10 @@ two one-to-one assignments. The highlighted hand geometry and robot link preview
 during the drag. The robot panel can switch between the articulated-arm and seven-link
 tentacle embodiments; each selection reloads a matching MuJoCo model and renderer.
 
+The browser demo currently draws its seven controls only from finger bend angles and the
+hand center X/Y coordinates. Other extracted geometry remains non-selectable so it can be
+enabled by a future signal policy without changing the recognizer interface.
+
 To verify a production build:
 
 ```bash

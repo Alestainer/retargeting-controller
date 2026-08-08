@@ -15,11 +15,11 @@ export class LandmarkGeometryExtractor {
     }
     for (const [a,b] of topology.edges) {
       this.definitions.push({ kind: "orientation", ids:[a,b] });
-      specs.push({ id:`${topology.id}.orientation.${a}.${b}`, label:`${topology.nodeNames[a]}–${topology.nodeNames[b]} angle`, unit:"rad", expectedRange:[-Math.PI,Math.PI], cyclicPeriod:2*Math.PI, visualBinding:{edges:[[a,b]]} });
+      specs.push({ id:`${topology.id}.orientation.${a}.${b}`, label:`${topology.nodeNames[a]}–${topology.nodeNames[b]} angle`, unit:"rad", expectedRange:[-Math.PI,Math.PI], cyclicPeriod:2*Math.PI, visualBinding:{edges:[[a,b]]}, selectable:false });
     }
     for (const [a,b] of topology.normalizedDistancePairs) {
       this.definitions.push({ kind:"distance", ids:[a,b] });
-      specs.push({ id:`${topology.id}.distance.${a}.${b}`, label:`${topology.nodeNames[a]}–${topology.nodeNames[b]} distance`, unit:"palm width", expectedRange:[0,4], visualBinding:{pointIndices:[a,b],edges:[[a,b]]} });
+      specs.push({ id:`${topology.id}.distance.${a}.${b}`, label:`${topology.nodeNames[a]}–${topology.nodeNames[b]} distance`, unit:"palm width", expectedRange:[0,4], visualBinding:{pointIndices:[a,b],edges:[[a,b]]}, selectable:false });
     }
     const all = topology.nodeNames.map((_,i)=>i);
     for (const [kind,label,binding] of [
@@ -29,7 +29,7 @@ export class LandmarkGeometryExtractor {
       ["bbox_height","hand height",{pointIndices:all,boundingBox:true}],
     ] as const) {
       this.definitions.push({kind,ids:all});
-      specs.push({id:`${topology.id}.${kind}`,label,unit:"image fraction",expectedRange:[0,1],visualBinding:binding});
+      specs.push({id:`${topology.id}.${kind}`,label,unit:"image fraction",expectedRange:[0,1],visualBinding:binding,selectable:kind==="centroid_x"||kind==="centroid_y"});
     }
     this.schema = createSchema(specs);
   }
@@ -57,4 +57,3 @@ export class LandmarkGeometryExtractor {
 }
 const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,v));
 const distance=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(b.x-a.x,b.y-a.y);
-
