@@ -36,11 +36,24 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Restore previous Pages assets
+        uses: actions/cache/restore@v4
+        with:
+          path: web/dist/assets
+          key: pages-assets-${{ github.sha }}
+          restore-keys: pages-assets-
+
       - name: Build browser application
         working-directory: web
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
+
+      - name: Preserve Pages assets for the next deployment
+        uses: actions/cache/save@v4
+        with:
+          path: web/dist/assets
+          key: pages-assets-${{ github.sha }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
