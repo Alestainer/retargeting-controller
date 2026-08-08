@@ -74,6 +74,11 @@ append `?synthetic=1` to the URL. Browser controls are `R` for a new random mapp
 `Space` to pause. The browser demo currently uses each signal's declared expected range
 directly; interactive calibration can be added after the basic control path is stable.
 
+The mapping table is editable: drag a hand-signal cell onto a robot-joint cell to swap the
+two one-to-one assignments. The highlighted hand geometry and robot link preview the pair
+during the drag. The robot panel can switch between the articulated-arm and seven-link
+tentacle embodiments; each selection reloads a matching MuJoCo model and renderer.
+
 To verify a production build:
 
 ```bash

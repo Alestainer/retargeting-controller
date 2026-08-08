@@ -1,0 +1,57 @@
+<mujoco model="seven_joint_tentacle">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.0041666667" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <default>
+    <joint armature="0.035" damping="3.5"/>
+    <geom type="capsule" size="0.032" density="450" rgba="0.62 0.66 0.72 1"/>
+    <position kp="50" kv="9"/>
+  </default>
+  <worldbody>
+    <light pos="0 -1.5 2.5" dir="0 0.4 -1" directional="true"/>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.16 0.18 0.22 1"/>
+    <body name="base" pos="0 0 0.08">
+      <geom name="base_geom" type="cylinder" size="0.12 0.08" rgba="0.22 0.24 0.28 1"/>
+      <body name="link_1" pos="0 0 0.08">
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-2.90 2.90"/>
+        <geom name="link_1_geom" fromto="0 0 0 .14 0 0"/>
+        <body name="link_2" pos=".14 0 0">
+          <joint name="joint_2" type="hinge" axis="0 1 0" range="-1.75 1.75"/>
+          <geom name="link_2_geom" fromto="0 0 0 .14 0 0"/>
+          <body name="link_3" pos=".14 0 0">
+            <joint name="joint_3" type="hinge" axis="0 0 1" range="-2.90 2.90"/>
+            <geom name="link_3_geom" fromto="0 0 0 .14 0 0"/>
+            <body name="link_4" pos=".14 0 0">
+              <joint name="joint_4" type="hinge" axis="0 1 0" range="-2.90 -.10"/>
+              <geom name="link_4_geom" fromto="0 0 0 .14 0 0"/>
+              <body name="link_5" pos=".14 0 0">
+                <joint name="joint_5" type="hinge" axis="0 0 1" range="-2.90 2.90"/>
+                <geom name="link_5_geom" fromto="0 0 0 .14 0 0"/>
+                <body name="link_6" pos=".14 0 0">
+                  <joint name="joint_6" type="hinge" axis="0 1 0" range="-.10 3.70"/>
+                  <geom name="link_6_geom" fromto="0 0 0 .14 0 0"/>
+                  <body name="link_7" pos=".14 0 0">
+                    <joint name="joint_7" type="hinge" axis="0 0 1" range="-2.90 2.90"/>
+                    <geom name="link_7_geom" fromto="0 0 0 .14 0 0"/>
+                    <body name="tool" pos=".14 0 0">
+                      <geom name="tool_geom" type="sphere" size=".05" rgba=".95 .95 .98 1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="actuator_1" joint="joint_1" ctrlrange="-2.90 2.90"/>
+    <position name="actuator_2" joint="joint_2" ctrlrange="-1.75 1.75"/>
+    <position name="actuator_3" joint="joint_3" ctrlrange="-2.90 2.90"/>
+    <position name="actuator_4" joint="joint_4" ctrlrange="-2.90 -.10"/>
+    <position name="actuator_5" joint="joint_5" ctrlrange="-2.90 2.90"/>
+    <position name="actuator_6" joint="joint_6" ctrlrange="-.10 3.70"/>
+    <position name="actuator_7" joint="joint_7" ctrlrange="-2.90 2.90"/>
+  </actuator>
+</mujoco>
+
