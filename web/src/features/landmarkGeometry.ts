@@ -29,7 +29,7 @@ export class LandmarkGeometryExtractor {
       ["bbox_height","hand height",{pointIndices:all,boundingBox:true}],
     ] as const) {
       this.definitions.push({kind,ids:all});
-      specs.push({id:`${topology.id}.${kind}`,label,unit:"image fraction",expectedRange:[0,1],visualBinding:binding,selectable:kind==="centroid_x"||kind==="centroid_y"});
+      specs.push({id:`${topology.id}.${kind}`,label,unit:"image fraction",expectedRange:[0,1],visualBinding:binding,selectable:false});
     }
     this.schema = createSchema(specs);
   }

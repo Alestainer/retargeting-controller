@@ -45,7 +45,7 @@ export default function App(){
  useEffect(()=>{if(state==="loading"){const timer=setInterval(()=>{if(simulationRef.current?.ready&&(synthetic||visionRef.current?.ready)){setState("ready");setDetail(synthetic?"Synthetic source loaded":"Camera and runtimes ready");}},100);return()=>clearInterval(timer);}},[state]);
 
  return <main className="shell">
-  <header className="intro"><div><h1>Hand → Robot</h1><p className="lede">Move your hand. Seven hand measurements are randomly paired with seven robot joints. Matching colors show each connection.</p></div><div className="runtime"><span>RUNS LOCALLY</span><strong>7 joints · MuJoCo</strong></div></header>
+  <header className="intro"><div><h1>Hand → Robot</h1><p className="lede">Bend your fingers. Seven of fifteen finger bends are paired with the robot joints. Matching colors show each connection.</p></div><div className="runtime"><span>RUNS LOCALLY</span><strong>7 joints · MuJoCo</strong></div></header>
   <section className="stage">
    <article className="panel source"><PanelTop index="01" title="Your hand" tag={synthetic?"SYNTHETIC":"MEDIAPIPE"}/><div className="viewport camera"><video ref={videoRef} muted playsInline/><canvas ref={overlayRef}/>{!synthetic&&!cameraStarted&&<div className="camera-gate"><p>Camera input is off</p><button className="start" disabled={cameraStarting} onClick={startCamera}>{cameraStarting?"Requesting access…":"Enable camera"} <span>↗</span></button><small>Your video stays on this device.</small></div>}{synthetic&&<div className="synthetic-label">GENERATED LANDMARK STREAM</div>}<Status state={state} detail={detail}/></div>
    </article>
