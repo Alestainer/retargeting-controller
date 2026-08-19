@@ -56,15 +56,14 @@ export default function App(){
   <details className="guide">
    <summary>What you are looking at</summary>
    <div>
-    <p><strong>Left box: you.</strong> Your webcam picture, with colored lines drawn over your fingers. Nothing is recorded or uploaded — the picture never leaves your computer.</p>
-    <p><strong>Right box: the robot.</strong> A simulated robot arm with seven bending points. The small menu switches between two shapes: a regular arm, or a floppy tentacle.</p>
-    <p><strong>In between:</strong> an arrow, because your fingers are what move the robot.</p>
-    <p><strong>The list below.</strong> Seven lines, one per bending point of the robot. Each line says which finger bend controls which part. The pairings are chosen at random, so bending your index finger might twist the robot&rsquo;s elbow. That is the point of the experiment — you learn to work it anyway.</p>
-    <p>Each pairing has a color, and that color shows up on your finger on the left and on the robot part on the right, so you can see which goes with which. Drag one line onto another to trade their pairings.</p>
-    <p><strong>The two buttons.</strong> One shuffles all the pairings into a fresh random set. The other pauses, so the robot freezes and stops reacting to your hand. If your hand leaves the frame, the robot stops where it is and waits.</p>
+    <p>The left box is you: your webcam picture, with colored lines drawn over your fingers. Nothing is recorded or uploaded, and the picture never leaves your computer.</p>
+    <p>The right box is the robot, a simulated arm with seven bending points. The small menu switches between two shapes, a regular arm or a floppy tentacle. The arrow between the boxes is there because your fingers are what move it.</p>
+    <p>The list below has seven lines, one per bending point. Each line says which finger bend controls which part. The pairings start out random, so bending your index finger might twist the robot&rsquo;s elbow, but you can drag one line onto another to trade them and build the mapping you want.</p>
+    <p>Every pairing has a color, and that color shows up on your finger on the left and on the robot part on the right, so you can see which goes with which.</p>
+    <p>One button shuffles all the pairings into a fresh random set. The other pauses, so the robot freezes and stops reacting to your hand. If your hand leaves the frame, the robot stops where it is and waits.</p>
    </div>
   </details>
-  <footer><div className="controls"><button onClick={remap}><kbd>R</kbd> New mapping</button><button onClick={togglePause}><kbd>Space</kbd> {paused?"Resume":"Pause"}</button></div><p>No video leaves this device. Recognition and physics run locally.</p></footer>
+  <footer><div className="controls"><button onClick={remap}><kbd>R</kbd> New mapping</button><button onClick={togglePause}><kbd>Space</kbd> {paused?"Resume":"Pause"}</button></div><p>No video leaves this device. Recognition and physics run locally. <a href="https://github.com/Alestainer/retargeting-controller" target="_blank" rel="noreferrer">Source on GitHub</a> — contributions welcome.</p></footer>
  </main>;
 }
 function PanelTop({index,title,tag}:{index:string;title:string;tag:string}){return <div className="panel-top"><span>{index}</span><h2>{title}</h2><small>{tag}</small></div>;}
